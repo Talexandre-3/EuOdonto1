@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <!-- ===== META TAGS & SEO ===== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EuOdonto | Consultório Odontológico em São Paulo — Próteses, Odontopediatria e Estética</title>
+    <meta name="description" content="Consultório odontológico especializado em próteses dentárias avançadas, odontopediatria, alinhadores invisíveis e estética oral. Agende sua avaliação com a Dra. Queren e Dra. Alexia em São Paulo.">
+    <meta name="keywords" content="dentista são paulo, prótese dentária, odontopediatria, alinhadores invisíveis, estética dental, EuOdonto">
+    <meta name="author" content="EuOdonto">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.euodonto.com.br">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="EuOdonto | Consultório Odontológico Premium em São Paulo">
+    <meta property="og:description" content="Próteses avançadas, odontopediatria e estética oral. Agende sua avaliação.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+
+    <!-- ===== FONTES ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- ===== TAILWIND CSS VIA CDN ===== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50:  '#FFF7ED',
+                            100: '#FFEDD5',
+                            200: '#FED7AA',
+                            300: '#FDBA74',
+                            400: '#FB923C',
+                            500: '#F97316',
+                            600: '#EA580C',
+                            700: '#C2420C',
+                            800: '#9A3412',
+                            900: '#7C2D12',
+                        },
+                        copper: '#C2703E',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse-slow 3s ease-in-out infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delay': 'float 6s ease-in-out 2s infinite',
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                        'bounce-gentle': 'bounceGentle 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'pulse-slow': {
+                            '0%, 100%': { transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(249, 115, 22, 0.4)' },
+                            '50%': { transform: 'scale(1.03)', boxShadow: '0 0 0 12px rgba(249, 115, 22, 0)' },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        'fadeInUp': {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        'bounceGentle': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+
+    <!-- ===== ESTILOS CUSTOMIZADOS ===== -->
+    <style>
+        /* Reset e Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; }
+
+        /* Logo Styling */
+        .logo-eu { font-weight: 300; letter-spacing: 0.02em; }
+        .logo-odonto { font-weight: 700; letter-spacing: 0.08em; }
+
+        /* Shapes decorativos do Hero */
+        .hero-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+
+        /* Glassmorphism para badges */
+        .glass-badge {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Star rating */
+        .star-filled { color: #F59E0B; }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #F97316, #EA580C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Card hover glow */
+        .card-glow:hover {
+            box-shadow: 0 20px 60px -12px rgba(249, 115, 22, 0.15);
+        }
+
+        /* Mobile menu backdrop */
+        .mobile-backdrop {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        /* Scrollbar customizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #F97316; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #EA580C; }
+
+        /* WhatsApp button pulse */
+        .whatsapp-pulse::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: #25D366;
+            opacity: 0.3;
+            animation: pulse-slow 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="font-inter text-slate-800 bg-white antialiased">
+
+    <!-- ============================================================ -->
+    <!-- HEADER / NAVBAR                                              -->
+    <!-- ============================================================ -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo -->
+                <a href="#inicio" id="header-logo" class="flex items-center text-2xl text-copper no-underline select-none">
+                    <span class="logo-eu">eu</span><span class="logo-odonto">ODONTO</span>
+                </a>
+
+                <!-- Nav Links (Desktop) -->
+                <nav class="hidden lg:flex items-center gap-8" aria-label="Navegação principal">
+                    <a href="#inicio" class="text-sm font-medium text-slate-600 hover:text-brand-500 transition-colors duration-300">Início</a>
+                    <a href="#servicos" class="text-sm font-medium text-slate-600 hover:text-brand-500 transition-colors duration-300">Serviços</a>
+                    <a href="#sobre" class="text-sm font-medium text-slate-600 hover:text-brand-500 transition-colors duration-300">Sobre Nós</a>
+                    <a href="#depoimentos" class="text-sm font-medium text-slate-600 hover:text-brand-500 transition-colors duration-300">Depoimentos</a>
+                </nav>
+
+                <!-- CTA WhatsApp (Desktop) -->
+                <a href="https://wa.me/5511950708904?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação." target="_blank" rel="noopener noreferrer" id="header-cta-whatsapp"
+                   class="hidden lg:inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold px-6 py-2.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5">
+                    <!-- WhatsApp Icon SVG -->
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Falar no WhatsApp
+                </a>
+
+                <!-- Hamburger (Mobile) -->
+                <button id="mobile-menu-btn" class="lg:hidden flex flex-col items-center justify-center w-10 h-10 gap-1.5 group" aria-label="Abrir menu">
+                    <span class="block w-6 h-0.5 bg-slate-700 transition-all duration-300 group-[.active]:rotate-45 group-[.active]:translate-y-2"></span>
+                    <span class="block w-6 h-0.5 bg-slate-700 transition-all duration-300 group-[.active]:opacity-0"></span>
+                    <span class="block w-6 h-0.5 bg-slate-700 transition-all duration-300 group-[.active]:-rotate-45 group-[.active]:-translate-y-2"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="lg:hidden fixed inset-0 top-20 z-40 pointer-events-none opacity-0 transition-all duration-300">
+            <div class="mobile-backdrop absolute inset-0"></div>
+            <nav class="relative bg-white shadow-2xl rounded-b-3xl mx-4 p-6 flex flex-col gap-4 translate-y-[-20px] transition-transform duration-300">
+                <a href="#inicio" class="mobile-link text-lg font-medium text-slate-700 hover:text-brand-500 py-3 border-b border-slate-100 transition-colors">Início</a>
+                <a href="#servicos" class="mobile-link text-lg font-medium text-slate-700 hover:text-brand-500 py-3 border-b border-slate-100 transition-colors">Serviços</a>
+                <a href="#sobre" class="mobile-link text-lg font-medium text-slate-700 hover:text-brand-500 py-3 border-b border-slate-100 transition-colors">Sobre Nós</a>
+                <a href="#depoimentos" class="mobile-link text-lg font-medium text-slate-700 hover:text-brand-500 py-3 border-b border-slate-100 transition-colors">Depoimentos</a>
+                <a href="https://wa.me/5511950708904?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação." target="_blank" rel="noopener noreferrer"
+                   class="mt-2 flex items-center justify-center gap-2 bg-brand-500 text-white font-semibold py-3.5 rounded-xl transition-all duration-300">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Falar no WhatsApp
+                </a>
+            </nav>
+        </div>
+    </header>
+
+
+    <main>
+        <!-- ============================================================ -->
+        <!-- HERO SECTION                                                 -->
+        <!-- ============================================================ -->
+        <section id="inicio" class="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-brand-500 via-brand-600 to-amber-600">
+
+            <!-- Shapes decorativos -->
+            <div class="hero-shape w-72 h-72 top-[-5%] right-[-5%] animate-float"></div>
+            <div class="hero-shape w-96 h-96 bottom-[-10%] left-[-8%] animate-float-delay"></div>
+            <div class="hero-shape w-48 h-48 top-[40%] right-[20%] opacity-50 animate-float"></div>
+            <div class="hero-shape w-32 h-32 top-[15%] left-[15%] opacity-30 animate-float-delay"></div>
+
+            <!-- Padrão sutil de fundo -->
+            <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 lg:py-0 w-full">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+                    <!-- Conteúdo textual -->
+                    <div class="text-center lg:text-left">
+                        <!-- Badge -->
+                        <div class="inline-flex items-center gap-2 glass-badge rounded-full px-4 py-2 text-white text-sm font-medium mb-8">
+                            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                            Agendamentos Abertos
+                        </div>
+
+                        <!-- H1 -->
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-[1.08] mb-6 tracking-tight">
+                            Recupere a segurança de
+                            <span class="relative inline-block">
+                                sorrir
+                                <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 12" fill="none"><path d="M2 8 C50 2, 150 2, 198 8" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/></svg>
+                            </span>
+                            e mastigar com liberdade
+                        </h1>
+
+                        <!-- Subtítulo -->
+                        <p class="text-lg sm:text-xl text-orange-100 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                            Próteses de alta tecnologia, estética impecável e agilidade no tratamento. Devolvemos sua autoestima com resultados que transformam vidas.
+                        </p>
+
+                        <!-- CTAs -->
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <a href="https://wa.me/5511950708904?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação." target="_blank" rel="noopener noreferrer" id="hero-cta-agendar"
+                               class="inline-flex items-center justify-center gap-3 bg-white text-brand-600 font-bold text-lg px-8 py-4 rounded-full shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 animate-pulse-slow">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+                                Agendar Avaliação
+                            </a>
+                            <a href="#servicos" id="hero-cta-servicos"
+                               class="inline-flex items-center justify-center gap-2 glass-badge text-white font-semibold text-lg px-8 py-4 rounded-full hover:bg-white/25 transition-all duration-300">
+                                Nossos Serviços
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Badges Flutuantes (lado direito no desktop) -->
+                    <div class="hidden lg:flex flex-col items-center justify-center relative min-h-[500px]">
+                        <!-- Badge 1 -->
+                        <div class="absolute top-8 right-8 glass-badge rounded-2xl px-6 py-4 text-white animate-float">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 0 1-6.364 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Z" /></svg>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold">+2.000</p>
+                                    <p class="text-sm text-orange-100">Sorrisos Transformados</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Badge 2 -->
+                        <div class="absolute top-[45%] left-4 glass-badge rounded-2xl px-6 py-4 text-white animate-float-delay">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 0 0-2.455 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z" /></svg>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold">Tecnologia 3D</p>
+                                    <p class="text-sm text-orange-100">Planejamento Digital</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Badge 3 -->
+                        <div class="absolute bottom-12 right-16 glass-badge rounded-2xl px-6 py-4 text-white animate-float">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" /></svg>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold">Família</p>
+                                    <p class="text-sm text-orange-100">Atendimento para Todas as Idades</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dente decorativo central -->
+                        <div class="w-40 h-40 rounded-full bg-white/10 flex items-center justify-center">
+                            <svg class="w-20 h-20 text-white/40" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C9.79 2 8 3.79 8 6c0 1.1.45 2.1 1.17 2.83L7 12l1.5 6c.33 1.33 1.5 2 2.5 2h2c1 0 2.17-.67 2.5-2L17 12l-2.17-3.17C15.55 8.1 16 7.1 16 6c0-2.21-1.79-4-4-4z"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Onda decorativa inferior -->
+            <div class="absolute bottom-0 left-0 w-full">
+                <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full">
+                    <path d="M0 120L60 105C120 90 240 60 360 52.5C480 45 600 60 720 67.5C840 75 960 75 1080 67.5C1200 60 1320 45 1380 37.5L1440 30V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+                </svg>
+            </div>
+        </section>
+
+
+        <!-- ============================================================ -->
+        <!-- SEÇÃO SERVIÇOS                                               -->
+        <!-- ============================================================ -->
+        <section id="servicos" class="py-20 lg:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Cabeçalho da seção -->
+                <div class="text-center mb-16 reveal">
+                    <span class="inline-block text-brand-500 font-semibold text-sm tracking-widest uppercase mb-3">Nossos Tratamentos</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-800 mb-4">
+                        Soluções completas para o
+                        <span class="gradient-text">seu sorriso</span>
+                    </h2>
+                    <p class="text-slate-500 text-lg max-w-2xl mx-auto leading-relaxed">
+                        Tecnologia de ponta aliada ao cuidado humano. Conheça nossos tratamentos especializados para toda a família.
+                    </p>
+                </div>
+
+                <!-- Grid de 4 cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+
+                    <!-- Card 1 — Destaque: Próteses -->
+                    <div class="reveal relative bg-white rounded-2xl shadow-lg p-8 border-2 border-brand-500 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 card-glow group">
+                        <!-- Badge Destaque -->
+                        <div class="absolute -top-3 left-6 bg-brand-500 text-white text-xs font-bold px-4 py-1 rounded-full shadow-md">
+                            ★ Destaque
+                        </div>
+                        <div class="w-14 h-14 bg-brand-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-500 transition-colors duration-300">
+                            <svg class="w-7 h-7 text-brand-500 group-hover:text-white transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-1.2 0-2.4.6-3 1.5C8.4 3.6 7.2 3 6 3 3.8 3 2 4.8 2 7c0 4 5 8.5 10 12 5-3.5 10-8 10-12 0-2.2-1.8-4-4-4-1.2 0-2.4.6-3 1.5C14.4 3.6 13.2 3 12 3z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Próteses Dentárias Avançadas</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-5">
+                            Próteses fixas, flexíveis, sobre implantes e protocolos de última geração. Devolvemos a função mastigatória, a estética e a autoestima que você merece.
+                        </p>
+                        <a href="https://wa.me/5511950708904?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20próteses%20dentárias." target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center text-brand-500 text-sm font-semibold hover:text-brand-700 transition-colors group/link">
+                            Saiba mais
+                            <svg class="w-4 h-4 ml-1 group-hover/link:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </a>
+                    </div>
+
+                    <!-- Card 2 — Alinhadores SoulSmile -->
+                    <div class="reveal bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 card-glow group" style="transition-delay: 0.1s;">
+                        <div class="w-14 h-14 bg-brand-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-500 transition-colors duration-300">
+                            <svg class="w-7 h-7 text-brand-500 group-hover:text-white transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 0 0-2.455 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z" />
+                            </svg>
+                        </div>
+                        <div class="inline-block bg-purple-100 text-purple-700 text-xs font-bold px-3 py-1 rounded-full mb-3">Parceria Premium</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Alinhadores Invisíveis SoulSmile</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-5">
+                            Tratamento ortodôntico estético, discreto e tecnológico. Alinhe seus dentes sem aparelho metálico, com conforto e resultados surpreendentes.
+                        </p>
+                        <a href="https://wa.me/5511950708904?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20alinhadores%20invisíveis." target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center text-brand-500 text-sm font-semibold hover:text-brand-700 transition-colors group/link">
+                            Saiba mais
+                            <svg class="w-4 h-4 ml-1 group-hover/link:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </a>
+                    </div>
+
+                    <!-- Card 3 — Odontopediatria -->
+                    <div class="reveal bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 card-glow group" style="transition-delay: 0.2s;">
+                        <div class="w-14 h-14 bg-brand-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-500 transition-colors duration-300">
+                            <svg class="w-7 h-7 text-brand-500 group-hover:text-white transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 0 1-6.364 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Odontopediatria</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-5">
+                            Cuidado especializado, lúdico e humanizado para os pequenos. Criamos uma experiência acolhedora para que as crianças cresçam com saúde bucal e sem medo do dentista.
+                        </p>
+                        <a href="https://wa.me/5511950708904?text=Olá!%20Gostaria%20de%20agendar%20para%20meu%20filho(a)." target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center text-brand-500 text-sm font-semibold hover:text-brand-700 transition-colors group/link">
+                            Saiba mais
+                            <svg class="w-4 h-4 ml-1 group-hover/link:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </a>
+                    </div>
+
+                    <!-- Card 4 — Estética e Reabilitação -->
+                    <div class="reveal bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 card-glow group" style="transition-delay: 0.3s;">
+                        <div class="w-14 h-14 bg-brand-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-500 transition-colors duration-300">
+                            <svg class="w-7 h-7 text-brand-500 group-hover:text-white transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 0 0 5.304 0l6.401-6.402M6.75 21A3.75 3.75 0 0 1 3 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 0 0 3.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008Z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Estética e Reabilitação Oral</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-5">
+                            Transforme seu sorriso com lentes de contato dental, facetas em porcelana e procedimentos estéticos modernos. Resultados naturais e duradouros.
+                        </p>
+                        <a href="https://wa.me/5511950708904?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20estética%20dental." target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center text-brand-500 text-sm font-semibold hover:text-brand-700 transition-colors group/link">
+                            Saiba mais
+                            <svg class="w-4 h-4 ml-1 group-hover/link:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================================ -->
+        <!-- SEÇÃO SOBRE (AUTORIDADE & CONFIANÇA)                         -->
+        <!-- ============================================================ -->
+        <section id="sobre" class="py-20 lg:py-28 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-5 gap-12 lg:gap-16 items-center">
+
+                    <!-- Texto (3 colunas) -->
+                    <div class="lg:col-span-3 reveal">
+                        <span class="inline-block text-brand-500 font-semibold text-sm tracking-widest uppercase mb-3">Sobre a EuOdonto</span>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-800 mb-6 leading-tight">
+                            Cuidando do sorriso de
+                            <span class="gradient-text">toda a família</span>
+                        </h2>
+
+                        <div class="space-y-4 text-slate-600 leading-relaxed mb-8">
+                            <p>
+                                A <strong class="text-slate-800">EuOdonto</strong> nasceu da paixão compartilhada entre duas profissionais excepcionais:
+                                <strong class="text-brand-600">Dra. Queren Cardoso Camelo Borba</strong> e <strong class="text-brand-600">Dra. Alexia Fernanda</strong>.
+                                Juntas, elas construíram um espaço onde a excelência técnica se encontra com o acolhimento genuíno.
+                            </p>
+                            <p>
+                                A Dra. Queren é referência em <strong class="text-slate-800">reabilitação oral e próteses de precisão</strong>, devolvendo a confiança de sorrir e mastigar
+                                para milhares de pacientes com protocolos avançados, próteses sobre implantes e soluções estéticas de última geração.
+                            </p>
+                            <p>
+                                A Dra. Alexia Fernanda traz sua especialização em <strong class="text-slate-800">Odontopediatria</strong>, transformando a ida ao dentista
+                                em uma experiência lúdica e positiva para as crianças — criando uma base sólida de saúde bucal desde os primeiros anos de vida.
+                            </p>
+                            <p>
+                                Essa sinergia única entre alta habilidade técnica e cuidado humanizado é o que torna a EuOdonto especial:
+                                <strong class="text-slate-800">um consultório que cuida de toda a família</strong>, dos avós aos netos, com a mesma dedicação e carinho.
+                            </p>
+                        </div>
+
+                        <!-- Estatísticas -->
+                        <div class="grid grid-cols-3 gap-6">
+                            <div class="text-center p-4 bg-white rounded-2xl shadow-sm">
+                                <p class="text-3xl font-extrabold gradient-text">+2.000</p>
+                                <p class="text-sm text-slate-500 mt-1">Pacientes Atendidos</p>
+                            </div>
+                            <div class="text-center p-4 bg-white rounded-2xl shadow-sm">
+                                <p class="text-3xl font-extrabold gradient-text">+15</p>
+                                <p class="text-sm text-slate-500 mt-1">Anos de Experiência</p>
+                            </div>
+                            <div class="text-center p-4 bg-white rounded-2xl shadow-sm">
+                                <p class="text-3xl font-extrabold gradient-text">4</p>
+                                <p class="text-sm text-slate-500 mt-1">Especialidades</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Imagem Placeholder (2 colunas) -->
+                    <div class="lg:col-span-2 reveal">
+                        <div class="relative">
+                            <!-- Placeholder principal -->
+                            <div class="aspect-[4/5] bg-gradient-to-br from-brand-100 via-brand-200 to-orange-100 rounded-3xl overflow-hidden shadow-xl flex items-center justify-center">
+                                <div class="text-center p-8">
+                                    <div class="w-24 h-24 bg-white/60 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <svg class="w-12 h-12 text-brand-400" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z" />
+                                        </svg>
+                                    </div>
+                                    <p class="text-brand-600 font-semibold text-lg">Dra. Queren & Dra. Alexia</p>
+                                    <p class="text-brand-400 text-sm mt-1">Insira a foto da equipe aqui</p>
+                                </div>
+                            </div>
+
+                            <!-- Badge flutuante decorativo -->
+                            <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-5 animate-float">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.745 3.745 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-slate-800">CRO Ativo</p>
+                                        <p class="text-xs text-slate-500">Profissionais Verificadas</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================================ -->
+        <!-- SEÇÃO DEPOIMENTOS (PROVA SOCIAL)                             -->
+        <!-- ============================================================ -->
+        <section id="depoimentos" class="py-20 lg:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Cabeçalho -->
+                <div class="text-center mb-16 reveal">
+                    <span class="inline-block text-brand-500 font-semibold text-sm tracking-widest uppercase mb-3">Depoimentos</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-800 mb-4">
+                        O que nossos pacientes
+                        <span class="gradient-text">dizem</span>
+                    </h2>
+                    <p class="text-slate-500 text-lg max-w-2xl mx-auto">
+                        Histórias reais de quem recuperou a confiança de sorrir. Cada depoimento é uma vida transformada.
+                    </p>
+                </div>
+
+                <!-- Grid de Depoimentos -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                    <!-- Depoimento 1 -->
+                    <div class="reveal bg-white rounded-2xl shadow-lg p-7 border border-slate-100 hover:shadow-xl transition-all duration-300">
+                        <!-- Estrelas -->
+                        <div class="flex gap-1 mb-4">
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed italic mb-6">
+                            "Depois de anos sem conseguir comer direito, a Dra. Queren fez minha prótese e mudou minha vida. Voltei a sorrir e mastigar com confiança. Sou outra pessoa!"
+                        </p>
+                        <div class="flex items-center gap-3 border-t border-slate-100 pt-4">
+                            <div class="w-10 h-10 bg-brand-500 rounded-full flex items-center justify-center text-white font-bold text-sm">MH</div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">Maria Helena S.</p>
+                                <p class="text-xs text-slate-400">Paciente — Próteses</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Depoimento 2 -->
+                    <div class="reveal bg-white rounded-2xl shadow-lg p-7 border border-slate-100 hover:shadow-xl transition-all duration-300" style="transition-delay: 0.1s;">
+                        <div class="flex gap-1 mb-4">
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed italic mb-6">
+                            "Meu filho tinha pavor de dentista. Na EuOdonto, a Dra. Alexia transformou tudo em brincadeira. Agora ele pede pra ir! Recomendo demais para todas as mães."
+                        </p>
+                        <div class="flex items-center gap-3 border-t border-slate-100 pt-4">
+                            <div class="w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center text-white font-bold text-sm">FO</div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">Fernanda O.</p>
+                                <p class="text-xs text-slate-400">Mãe de Paciente — Odontopediatria</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Depoimento 3 -->
+                    <div class="reveal bg-white rounded-2xl shadow-lg p-7 border border-slate-100 hover:shadow-xl transition-all duration-300" style="transition-delay: 0.2s;">
+                        <div class="flex gap-1 mb-4">
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed italic mb-6">
+                            "Fiz os alinhadores SoulSmile e o resultado foi incrível. Discreto, sem dor e meus dentes ficaram perfeitos em poucos meses. Equipe nota 10!"
+                        </p>
+                        <div class="flex items-center gap-3 border-t border-slate-100 pt-4">
+                            <div class="w-10 h-10 bg-brand-600 rounded-full flex items-center justify-center text-white font-bold text-sm">CA</div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">Carlos A.</p>
+                                <p class="text-xs text-slate-400">Paciente — Alinhadores</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Depoimento 4 -->
+                    <div class="reveal bg-white rounded-2xl shadow-lg p-7 border border-slate-100 hover:shadow-xl transition-all duration-300" style="transition-delay: 0.3s;">
+                        <div class="flex gap-1 mb-4">
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed italic mb-6">
+                            "Aos 72 anos ganhei um sorriso novo com o protocolo sobre implantes. Me sinto 20 anos mais jovem. Gratidão eterna à Dra. Queren e toda a equipe da EuOdonto!"
+                        </p>
+                        <div class="flex items-center gap-3 border-t border-slate-100 pt-4">
+                            <div class="w-10 h-10 bg-rose-400 rounded-full flex items-center justify-center text-white font-bold text-sm">IR</div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">Dona Iracema R.</p>
+                                <p class="text-xs text-slate-400">Paciente — Protocolo sobre Implantes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA intermediário -->
+                <div class="text-center mt-14 reveal">
+                    <a href="https://wa.me/5511950708904?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação." target="_blank" rel="noopener noreferrer" id="depoimentos-cta"
+                       class="inline-flex items-center gap-3 bg-brand-500 hover:bg-brand-600 text-white font-bold text-lg px-10 py-4 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        Quero transformar meu sorriso também
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================================ -->
+        <!-- SEÇÃO CTA FINAL (antes do footer)                            -->
+        <!-- ============================================================ -->
+        <section class="py-20 lg:py-24 bg-gradient-to-br from-brand-500 via-brand-600 to-amber-600 relative overflow-hidden">
+            <!-- Shapes -->
+            <div class="hero-shape w-64 h-64 top-[-10%] right-[10%] animate-float"></div>
+            <div class="hero-shape w-48 h-48 bottom-[-5%] left-[5%] animate-float-delay"></div>
+
+            <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-6">
+                    Pronto para transformar seu sorriso?
+                </h2>
+                <p class="text-xl text-orange-100 mb-10 max-w-2xl mx-auto">
+                    Agende sua avaliação sem compromisso. Estamos prontos para devolver a confiança que você merece.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="https://wa.me/5511950708904?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação." target="_blank" rel="noopener noreferrer" id="final-cta-agendar"
+                       class="inline-flex items-center justify-center gap-3 bg-white text-brand-600 font-bold text-lg px-10 py-4 rounded-full shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Agendar via WhatsApp
+                    </a>
+                    <a href="tel:+5511950708904" id="final-cta-ligar"
+                       class="inline-flex items-center justify-center gap-2 glass-badge text-white font-semibold text-lg px-10 py-4 rounded-full hover:bg-white/25 transition-all duration-300">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" /></svg>
+                        Ligar Agora
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- ============================================================ -->
+    <!-- FOOTER                                                       -->
+    <!-- ============================================================ -->
+    <footer class="bg-slate-900 text-white">
+        <!-- Conteúdo principal do Footer -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+
+                <!-- Coluna 1: Logo e descrição -->
+                <div class="lg:col-span-1">
+                    <a href="#inicio" class="inline-block text-2xl text-brand-400 mb-4 no-underline">
+                        <span class="logo-eu">eu</span><span class="logo-odonto">ODONTO</span>
+                    </a>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Consultório odontológico especializado em próteses avançadas, odontopediatria e estética. Cuidamos do sorriso de toda a família com tecnologia e acolhimento.
+                    </p>
+                    <!-- Redes sociais -->
+                    <div class="flex gap-3">
+                        <a href="#" aria-label="Instagram" class="w-10 h-10 bg-slate-800 hover:bg-brand-500 rounded-xl flex items-center justify-center transition-all duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Facebook" class="w-10 h-10 bg-slate-800 hover:bg-brand-500 rounded-xl flex items-center justify-center transition-all duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="https://wa.me/5511950708904" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 bg-slate-800 hover:bg-green-600 rounded-xl flex items-center justify-center transition-all duration-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna 2: Links rápidos -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-5">Links Rápidos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#inicio" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">Início</a></li>
+                        <li><a href="#servicos" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">Serviços</a></li>
+                        <li><a href="#sobre" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">Sobre Nós</a></li>
+                        <li><a href="#depoimentos" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">Depoimentos</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Contato -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-5">Contato</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-brand-400 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>
+                            <span class="text-slate-400 text-sm leading-relaxed">R. Antônio Comenale, 142A<br>Parque Cocaia, São Paulo - SP<br>04850-010</span>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/5511950708904" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-slate-400 hover:text-green-400 text-sm transition-colors">
+                                <svg class="w-5 h-5 text-brand-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" /></svg>
+                                (11) 95070-8904
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Mapa + CTA -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-5">Localização</h4>
+                    <!-- Mapa Embutido -->
+                    <div class="rounded-2xl overflow-hidden shadow-lg mb-4">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3654.7847!2d-46.6785!3d-23.7137!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDQyJzQ5LjMiUyA0NsKwNDAnNDIuNiJX!5e0!3m2!1spt-BR!2sbr!4v1"
+                            width="100%" height="160" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Localização EuOdonto"
+                            class="grayscale hover:grayscale-0 transition-all duration-500">
+                        </iframe>
+                    </div>
+                    <a href="https://wa.me/5511950708904?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação." target="_blank" rel="noopener noreferrer" id="footer-cta-agendar"
+                       class="flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-white font-semibold text-sm py-3 rounded-xl transition-all duration-300 w-full">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Agendar via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-slate-500 text-sm">&copy; 2026 EuOdonto — Todos os direitos reservados.</p>
+                <p class="text-slate-500 text-xs">Responsáveis Técnicas: Dra. Queren C. C. Borba &amp; Dra. Alexia Fernanda</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ============================================================ -->
+    <!-- BOTÃO FLUTUANTE WHATSAPP                                     -->
+    <!-- ============================================================ -->
+    <a href="https://wa.me/5511950708904?text=Olá!%20Gostaria%20de%20agendar%20uma%20avaliação." target="_blank" rel="noopener noreferrer"
+       id="whatsapp-float" aria-label="Contato pelo WhatsApp"
+       class="fixed bottom-6 right-6 z-50 w-16 h-16 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center shadow-2xl hover:shadow-green-500/40 hover:-translate-y-1 transition-all duration-300 animate-bounce-gentle whatsapp-pulse">
+        <svg class="w-8 h-8 relative z-10" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+
+    <!-- ============================================================ -->
+    <!-- JAVASCRIPT                                                   -->
+    <!-- ============================================================ -->
+    <script>
+        // ==========================================
+        // 1. Navbar Scroll Effect (sticky + blur)
+        // ==========================================
+        const navbar = document.getElementById('navbar');
+        const handleScroll = () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/90', 'backdrop-blur-lg', 'shadow-md');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-lg', 'shadow-md');
+                navbar.classList.add('bg-transparent');
+            }
+        };
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll(); // Executa no carregamento
+
+        // ==========================================
+        // 2. Mobile Menu Toggle
+        // ==========================================
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        const toggleMenu = () => {
+            menuBtn.classList.toggle('active');
+            if (mobileMenu.classList.contains('opacity-0')) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                mobileMenu.querySelector('nav').classList.remove('translate-y-[-20px]');
+                mobileMenu.querySelector('nav').classList.add('translate-y-0');
+            } else {
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                mobileMenu.querySelector('nav').classList.add('translate-y-[-20px]');
+                mobileMenu.querySelector('nav').classList.remove('translate-y-0');
+            }
+        };
+
+        menuBtn.addEventListener('click', toggleMenu);
+
+        // Fechar menu ao clicar em links
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('opacity-0')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Fechar menu ao clicar no backdrop
+        mobileMenu.querySelector('.mobile-backdrop').addEventListener('click', toggleMenu);
+
+        // ==========================================
+        // 3. Scroll Reveal Animations
+        // ==========================================
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ==========================================
+        // 4. Smooth scroll para links âncora
+        // ==========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80; // Altura do navbar
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ==========================================
+        // 5. Efeito de contador animado (stats)
+        // ==========================================
+        const animateCounters = () => {
+            const counters = document.querySelectorAll('[data-counter]');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-counter'));
+                const duration = 2000;
+                const startTime = performance.now();
+
+                const updateCounter = (currentTime) => {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const easeOut = 1 - Math.pow(1 - progress, 3);
+                    counter.textContent = Math.floor(easeOut * target).toLocaleString('pt-BR');
+                    if (progress < 1) requestAnimationFrame(updateCounter);
+                };
+
+                requestAnimationFrame(updateCounter);
+            });
+        };
+    </script>
+</body>
+</html>
